@@ -1,0 +1,13 @@
+# Secrets — never commit real API keys
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS/editor cruft
+.DS_Store
+.vscode/
+.idea/

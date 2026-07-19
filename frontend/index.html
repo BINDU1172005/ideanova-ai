@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IdeaNova AI — Prior-Art Analysis & Innovation Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0F2A47;
+    --blue-mid:#173A5E;
+    --blue-line:#2E5C8A;
+    --paper:#F4F0E4;
+    --paper-dim:#E8E2D0;
+    --amber:#C9852B;
+    --amber-dark:#8F5C17;
+    --ink:#16232F;
+    --ink-soft:#4B5D6E;
+    --white-ink:#EAF2FB;
+    --white-soft:#B7CDE3;
+    --ok:#4C8C6B;
+    --bad:#B75B4A;
+    --font-mono:'IBM Plex Mono',monospace;
+    --font-sans:'IBM Plex Sans',sans-serif;
+    --font-serif:'IBM Plex Serif',serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--blue-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--blue-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--blue-deep);
+    background-blend-mode: overlay, overlay, normal;
+    font-family:var(--font-sans);
+    color:var(--white-ink);
+    padding:0;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:32px 24px 60px;}
+
+  h1{
+    font-family:var(--font-serif);
+    font-weight:600;
+    font-size:34px;
+    letter-spacing:.01em;
+    margin:8px 0 4px;
+    color:var(--white-ink);
+    border-bottom:2px solid var(--amber);
+    padding-bottom:14px;
+  }
+  .subhead{font-size:14.5px;color:var(--white-soft);line-height:1.6;margin:0 0 28px;max-width:640px;}
+
+  .panel{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:2px;
+    padding:22px 24px;
+    margin-bottom:20px;
+    position:relative;
+    box-shadow:0 0 0 1px var(--blue-line);
+  }
+  .panel-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    font-weight:600;
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .panel-label .idx{
+    background:var(--amber);
+    color:var(--paper);
+    width:20px;height:20px;
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 5px;}
+  label:first-child{margin-top:0;}
+  textarea, input[type=text]{
+    width:100%;
+    font-family:var(--font-sans);
+    font-size:14.5px;
+    padding:10px 12px;
+    border:1px solid var(--blue-line);
+    border-radius:2px;
+    background:#fff;
+    color:var(--ink);
+    resize:vertical;
+  }
+  textarea{min-height:78px;line-height:1.5;}
+  textarea:focus, input:focus{outline:2px solid var(--amber);outline-offset:1px;}
+
+  button{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:12px 20px;
+    border-radius:2px;
+    cursor:pointer;
+    margin-top:16px;
+  }
+  button:hover:not(:disabled){background:var(--amber-dark);}
+  button:disabled{opacity:.5;cursor:default;}
+  button.secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);}
+  button.secondary:hover:not(:disabled){background:var(--paper-dim);}
+
+  .status{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);margin-top:12px;display:flex;align-items:center;gap:8px;}
+  .status.err{color:var(--bad);font-weight:600;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 1s infinite ease-in-out;}
+  @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  .score-row{display:flex;align-items:center;gap:22px;margin-bottom:16px;}
+  .dial{
+    width:88px;height:88px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    border:3px solid var(--ink);
+    font-family:var(--font-mono);
+    flex-shrink:0;
+  }
+  .dial b{font-size:24px;line-height:1;}
+  .dial span{font-size:9px;letter-spacing:.05em;color:var(--ink-soft);margin-top:2px;}
+  .verdict{font-size:15px;line-height:1.55;font-weight:500;}
+
+  .prior-item{border-top:1px solid var(--paper-dim);padding:12px 0;}
+  .prior-item:first-of-type{border-top:none;padding-top:2px;}
+  .prior-item .name{font-weight:600;font-size:14px;margin:0 0 3px;}
+  .prior-item .desc{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 4px;}
+  .prior-item a{font-family:var(--font-mono);font-size:11.5px;color:var(--amber-dark);text-decoration:none;word-break:break-all;}
+  .prior-item a:hover{text-decoration:underline;}
+
+  ul.diff-list{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;}
+
+  .evo-card{border:1px solid var(--ink);border-radius:2px;padding:14px 16px;margin-bottom:12px;background:#fff;}
+  .evo-card:last-child{margin-bottom:0;}
+  .evo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;}
+  .evo-head .title{font-weight:600;font-size:14px;}
+  .evo-head .proj{font-family:var(--font-mono);font-size:12px;color:var(--ok);font-weight:600;white-space:nowrap;}
+  .evo-card p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+
+  .disclosure-box{
+    font-family:var(--font-serif);
+    font-size:14.5px;
+    line-height:1.75;
+    background:#fff;
+    border:1px solid var(--paper-dim);
+    padding:18px 20px;
+    white-space:pre-wrap;
+  }
+  .copy-row{display:flex;justify-content:flex-end;margin-top:10px;}
+  .copy-row button{margin-top:0;}
+
+  .caveat{
+    font-family:var(--font-sans);
+    font-size:12px;
+    color:var(--white-soft);
+    line-height:1.65;
+    margin-top:28px;
+    padding-top:16px;
+    border-top:1px dashed var(--blue-line);
+  }
+  .example-link{font-family:var(--font-mono);font-size:11.5px;color:var(--amber);text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;margin-top:10px;display:inline-block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>IdeaNova AI</h1>
+  <p class="subhead">Describe a product or invention idea below. It's checked against what already exists on the web, given specific suggestions to make it more original, and turned into a formal invention write-up you can download.</p>
+
+  <!-- STAGE 1 -->
+  <div class="panel">
+    <p class="panel-label"><span class="idx">1</span>Check if this idea already exists</p>
+    <label for="idea">Describe the idea</label>
+    <textarea id="idea" placeholder="e.g. A self-inflating bicycle tyre insert that uses rider motion to maintain pressure, alerting the rider's phone if pressure drops below a safe threshold.">A self-sealing, self-inflating bicycle tyre liner that uses the wheel's own rotation to maintain optimal tyre pressure, and sends a phone alert if pressure drops below a safe threshold due to a puncture.</textarea>
+    <label for="field">Field / industry (optional)</label>
+    <input type="text" id="field" placeholder="e.g. consumer cycling hardware" value="cycling hardware, consumer IoT">
+    <div>
+      <button id="btn-scout">Search for similar ideas</button>
+      <button class="example-link" id="btn-example" type="button">Try a different example (indoor air quality)</button>
+    </div>
+    <div id="status-1" class="status" style="display:none;"></div>
+  </div>
+
+  <div id="result-1" style="display:none;"></div>
+  <div id="result-2" style="display:none;"></div>
+  <div id="result-3" style="display:none;"></div>
+
+  <p class="caveat">This looks across the open web for similar products and ideas — think of it as a first-pass sanity check, not an official patent search. If it doesn't find much, that means nothing turned up online, not that the idea is legally guaranteed to be patentable. Needs the backend running locally at http://127.0.0.1:8000 — see README.md.</p>
+</div>
+
+<script>
+// Backend base URL. Change this if you deploy the FastAPI backend somewhere
+// other than your own machine (e.g. a Render URL).
+const API_BASE = 'http://127.0.0.1:8000';
+
+const els = {
+  idea: document.getElementById('idea'),
+  field: document.getElementById('field'),
+  btnScout: document.getElementById('btn-scout'),
+  btnExample: document.getElementById('btn-example'),
+  status1: document.getElementById('status-1'),
+  result1: document.getElementById('result-1'),
+  result2: document.getElementById('result-2'),
+  result3: document.getElementById('result-3'),
+};
+
+let stage1Data = null;
+let stage2Data = null;
+let stage3Text = null;
+
+async function callBackend(path, payload) {
+  let resp;
+  try {
+    resp = await fetch(API_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    throw new Error(
+      `Could not reach the backend at ${API_BASE}${path}. Is "uvicorn main:app --reload" running? (${err.message})`
+    );
+  }
+  if (!resp.ok) {
+    let detail = resp.statusText;
+    try { detail = (await resp.json()).detail || detail; } catch (_) {}
+    throw new Error(`Backend error ${resp.status}: ${detail}`);
+  }
+  return resp.json();
+}
+
+const EXAMPLE_IDEA = "A small attachment for kitchen exhaust fans that captures cooking fumes and estimates household PM2.5 exposure in real time, sending a phone alert when indoor air quality crosses a health-risk threshold, without needing a full standalone air purifier.";
+const EXAMPLE_FIELD = "home air quality, consumer hardware";
+
+els.btnExample.addEventListener('click', () => {
+  els.idea.value = EXAMPLE_IDEA;
+  els.field.value = EXAMPLE_FIELD;
+  els.result1.style.display = 'none';
+  els.result2.style.display = 'none';
+  els.result3.style.display = 'none';
+});
+
+function setStatus(el, text, isErr){
+  el.style.display = 'flex';
+  el.className = 'status' + (isErr ? ' err' : '');
+  el.innerHTML = isErr ? text : '<span class="dot"></span>' + text;
+}
+function clearStatus(el){ el.style.display = 'none'; }
+
+function esc(s){
+  return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+els.btnScout.addEventListener('click', async () => {
+  const idea = els.idea.value.trim();
+  if(!idea){ setStatus(els.status1, 'Describe an idea first.', true); return; }
+  els.btnScout.disabled = true;
+  els.result1.style.display = 'none';
+  els.result2.style.display = 'none';
+  els.result3.style.display = 'none';
+  setStatus(els.status1, 'Searching the web for similar ideas…');
+
+  try{
+    const json = await callBackend('/api/scout', {
+      idea: idea,
+      field: els.field.value.trim(),
+    });
+    stage1Data = json;
+    renderStage1(json);
+    clearStatus(els.status1);
+  }catch(err){
+    setStatus(els.status1, 'Error: ' + err.message, true);
+  }finally{
+    els.btnScout.disabled = false;
+  }
+});
+
+function renderStage1(d){
+  const score = Math.max(0, Math.min(100, Math.round(d.novelty_score || 0)));
+  const priorArtHtml = (d.prior_art && d.prior_art.length)
+    ? d.prior_art.map(p => `
+        <div class="prior-item">
+          <p class="name">${esc(p.name)}</p>
+          <p class="desc">${esc(p.description)}</p>
+          <a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(p.source_url)}</a>
+        </div>`).join('')
+    : `<p style="font-size:13.5px;color:var(--ink-soft);">No close prior art surfaced in this search.</p>`;
+
+  const diffHtml = (d.differentiators && d.differentiators.length)
+    ? `<ul class="diff-list">${d.differentiators.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : `<p style="font-size:13.5px;color:var(--ink-soft);">None listed.</p>`;
+
+  els.result1.innerHTML = `
+    <div class="panel">
+      <p class="panel-label"><span class="idx">1</span>Here's what's already out there</p>
+      <div class="score-row">
+        <div class="dial"><b>${score}</b><span>/ 100</span></div>
+        <p class="verdict">${esc(d.verdict)}</p>
+      </div>
+      <label style="margin-top:18px;">Similar things found</label>
+      ${priorArtHtml}
+      <label>How this idea differs</label>
+      ${diffHtml}
+      <button id="btn-evolve">Get ideas to make it more original &rarr;</button>
+      <div id="status-2" class="status" style="display:none;"></div>
+    </div>`;
+  els.result1.style.display = 'block';
+  document.getElementById('btn-evolve').addEventListener('click', runEvolution);
+}
+
+async function runEvolution(){
+  const btn = document.getElementById('btn-evolve');
+  const status2 = document.getElementById('status-2');
+  btn.disabled = true;
+  els.result2.style.display = 'none';
+  els.result3.style.display = 'none';
+  setStatus(status2, 'Thinking about how to make it more original…');
+
+  try{
+    const json = await callBackend('/api/evolve', {
+      idea: els.idea.value.trim(),
+      prior_art_scan: stage1Data,
+    });
+    stage2Data = json;
+    renderStage2(json);
+    clearStatus(status2);
+  }catch(err){
+    setStatus(status2, 'Error: ' + err.message, true);
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function renderStage2(d){
+  const cardsHtml = (d.suggestions || []).map(s => `
+    <div class="evo-card">
+      <div class="evo-head">
+        <span class="title">${esc(s.title)}</span>
+        <span class="proj">${Math.round(s.projected_score)} / 100 projected</span>
+      </div>
+      <p>${esc(s.rationale)}</p>
+    </div>`).join('');
+
+  els.result2.innerHTML = `
+    <div class="panel">
+      <p class="panel-label"><span class="idx">2</span>Ways to make it more original</p>
+      ${cardsHtml || '<p style="font-size:13.5px;color:var(--ink-soft);">No suggestions generated.</p>'}
+      <button id="btn-disclosure">Write up the full invention &rarr;</button>
+      <div id="status-3" class="status" style="display:none;"></div>
+    </div>`;
+  els.result2.style.display = 'block';
+  document.getElementById('btn-disclosure').addEventListener('click', runDisclosure);
+}
+
+async function runDisclosure(){
+  const btn = document.getElementById('btn-disclosure');
+  const status3 = document.getElementById('status-3');
+  btn.disabled = true;
+  setStatus(status3, 'Writing up the full invention…');
+
+  try{
+    const json = await callBackend('/api/disclosure', {
+      idea: els.idea.value.trim(),
+      prior_art_scan: stage1Data,
+      evolution: stage2Data,
+    });
+    stage3Text = json.disclosure;
+    renderStage3(stage3Text);
+    clearStatus(status3);
+  }catch(err){
+    setStatus(status3, 'Error: ' + err.message, true);
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function renderStage3(text){
+  els.result3.innerHTML = `
+    <div class="panel">
+      <p class="panel-label"><span class="idx">3</span>Your invention write-up</p>
+      <div class="disclosure-box" id="disclosure-text">${esc(text)}</div>
+      <div class="copy-row">
+        <button class="secondary" id="btn-download-pdf">Download PDF</button>
+        <button class="secondary" id="btn-copy">Copy text</button>
+      </div>
+      <div id="status-4" class="status" style="display:none;"></div>
+    </div>`;
+  els.result3.style.display = 'block';
+  document.getElementById('btn-copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(text);
+    const b = document.getElementById('btn-copy');
+    const orig = b.textContent;
+    b.textContent = 'Copied';
+    setTimeout(() => b.textContent = orig, 1400);
+  });
+  document.getElementById('btn-download-pdf').addEventListener('click', downloadPdf);
+  els.result3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function downloadPdf(){
+  const btn = document.getElementById('btn-download-pdf');
+  const status4 = document.getElementById('status-4');
+  btn.disabled = true;
+  setStatus(status4, 'Building PDF…');
+  try{
+    const resp = await fetch(API_BASE + '/api/pdf', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idea: els.idea.value.trim(), disclosure_text: stage3Text }),
+    });
+    if(!resp.ok){
+      let detail = resp.statusText;
+      try { detail = (await resp.json()).detail || detail; } catch(_) {}
+      throw new Error(`Backend error ${resp.status}: ${detail}`);
+    }
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'invention_disclosure.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    clearStatus(status4);
+  }catch(err){
+    setStatus(status4, 'Error: ' + err.message, true);
+  }finally{
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
